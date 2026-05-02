@@ -1,0 +1,237 @@
+/* Reset mặc định */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+:root {
+    --primary-color: #db7093;
+    --secondary-color: #e68fa7;
+    --background-color: #fdf2f7;
+    --card-background: rgba(255, 255, 255, 0.85);
+    --text-color: #333;
+    --light-text-color: #555;
+    --border-color: #f0d9e2;
+    --shadow-color: rgba(219, 112, 147, 0.15);
+    --glow-color: rgba(219, 112, 147, 0.3);
+    --sidebar-width: 80px;
+    /* Chiều rộng của thanh công cụ bên trái */
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    padding: 20px 20px 100px 20px;
+    margin-left: var(--sidebar-width);
+    color: var(--text-color);
+    background: linear-gradient(45deg, #fde7f0, #fdf2f7, #fde7f0);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    box-sizing: border-box;
+}
+
+/* Khung ngoài */
+.container {
+    width: 100%;
+    max-width: 800px;
+
+    background: var(--card-background);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    animation: fadeIn 0.8s ease-in-out;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    margin: auto;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Thanh tab */
+.tab {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-radius: 10px 10px 0 0;
+    background-color: var(--primary-color);
+}
+
+.tab a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+
+    color: var(--secondary-color);
+    background: var(--background-color);
+    font-size: 20px;
+    font-weight: bold;
+
+
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.tab a:hover {
+    color: #631414;
+
+}
+
+.tab a.active {
+    color: var(--card-background);
+    font-weight: bold;
+    background-color: var(--primary-color);
+}
+
+
+
+/* Input + Textarea */
+form label {
+    margin: 15px 5px;
+    display: block;
+    font-weight: bold;
+    color: #333;
+}
+
+form input[type="date"],
+form input[type="text"],
+form textarea {
+    width: 100%;
+    padding: 10px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    background: var(--background-color);
+    transition: border 0.2s;
+}
+
+form input:focus,
+form textarea:focus {
+    border: 1px solid #7d782d;
+}
+
+/* Danh mục */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 15px;
+}
+
+.category-item input[type="radio"] {
+    display: none;
+}
+
+.category-label {
+    background: #fff;
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 15px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    box-sizing: border-box;
+    position: relative;
+    top: 0;
+}
+
+.category-label:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+.category-label .icon {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.category-label span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-color);
+}
+
+.category-item input[type="radio"]:checked+.category-label {
+    background: var(--primary-color);
+    border-color: var(--secondary-color);
+    box-shadow: 0 6px 15px rgba(219, 112, 147, 0.4);
+    transform: translateY(-3px) scale(1.03);
+}
+
+.category-item input[type="radio"]:checked+.category-label .icon,
+.category-item input[type="radio"]:checked+.category-label span {
+    color: #fff;
+}
+
+
+/* Nút submit */
+
+.action-buttons {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(219, 112, 147, 0.4);
+}
+
+.save-btn:hover {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    box-shadow: 0 8px 25px rgba(219, 112, 147, 0.6);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.save-btn:active {
+    transform: translateY(-1px) scale(1.0);
+    box-shadow: 0 4px 15px rgba(219, 112, 147, 0.4);
+}
+
+/* Thêm vào file thuchireal.css */
+
+.category-item {
+    position: relative;
+}

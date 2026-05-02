@@ -1,0 +1,185 @@
+/* Sử dụng các biến màu từ quanlithu.css */
+
+/* ---
+----------------- BỐ CỤC CHUNG (GRID) -------------------- */
+.blog-layout {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr; /* Bài viết rộng hơn sidebar */
+    gap: 30px;
+}
+
+/* -------------------- BÀI VIẾT (POST CARDS) -------------------- */
+
+.post-card {
+    background: var(--card-background);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    margin-bottom: 25px;
+    padding: 20px;
+    border-left: 6px solid var(--secondary-color);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.post-card:hover {
+    border-left-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px var(--shadow-color);
+}
+
+.post-card h2, .post-card h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.post-card p.post-excerpt {
+    color: var(--light-text-color);
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+/* Bài viết nổi bật (Featured) */
+.post-card.featured {
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    border-left: 6px solid var(--accent-color); /* Màu xanh lá nổi bật cho featured */
+    overflow: hidden;
+}
+
+.post-card.featured .post-image {
+    width: 40%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 15px 0 0 15px;
+}
+
+.post-card.featured .post-body {
+    padding: 25px;
+    width: 60%;
+}
+
+/* Thẻ Danh mục (Category Tag) */
+.post-category {
+    display: inline-block;
+    background-color: var(--border-color);
+    color: var(--primary-color);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* Metadata (Tác giả, Ngày đăng) */
+.post-meta {
+    font-size: 0.85em;
+    color: var(--light-text-color);
+    margin-top: 10px;
+}
+
+.post-meta i {
+    color: var(--secondary-color);
+    margin-right: 5px;
+}
+
+.read-more {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* -------------------- SIDEBAR -------------------- */
+.sidebar {
+    padding: 20px;
+    background: var(--card-background);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    height: fit-content; /* Đảm bảo sidebar không quá dài */
+}
+
+.sidebar-widget {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.sidebar-widget h3 {
+    font-size: 1.15rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.sidebar-widget h3 i {
+    color: var(--secondary-color);
+    margin-right: 8px;
+}
+
+/* Tìm kiếm */
+.search-input-group {
+    display: flex;
+}
+
+.search-widget input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 0.95em;
+}
+
+.search-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Danh sách Widget */
+.sidebar-widget ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-widget li {
+    margin-bottom: 8px;
+}
+
+.sidebar-widget li a {
+    color: var(--text-color);
+    display: block;
+    padding: 5px 0;
+    font-weight: 500;
+}
+
+.sidebar-widget li a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media (max-width: 992px) {
+    .blog-layout {
+        grid-template-columns: 1fr; /* Chuyển sang bố cục 1 cột */
+    }
+    .post-card.featured {
+        flex-direction: column;
+    }
+    .post-card.featured .post-image {
+        width: 100%;
+        max-height: 250px;
+        border-radius: 15px 15px 0 0;
+    }
+    .post-card.featured .post-body {
+        width: 100%;
+    }
+}

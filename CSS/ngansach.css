@@ -1,0 +1,257 @@
+/* Sử dụng các biến màu từ quanlithu.css */
+:root {
+    --warning-color: #f39c12;
+    /* Vàng/Cam (Gần hết) */
+    --danger-color: #c0392b;
+    /* Đỏ đậm (Vượt quá) */
+    --safe-color: #27ae60;
+    /* Xanh lá đậm (An toàn) */
+
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    padding: 20px 20px 100px 20px;
+    margin-left: var(--sidebar-width);
+    color: var(--text-color);
+    background: linear-gradient(45deg, #fde7f0, #fdf2f7, #fde7f0);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: var(--card-background);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    animation: fadeIn 0.8s ease-in-out;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    margin: auto;
+}
+
+
+
+
+
+
+
+/* Nút Thêm Hạn mức mới (Đồng bộ với quick-action-btn) */
+.add-budget-btn {
+    background: var(--primary-color);
+    /* Dùng màu hồng chủ đạo cho nút này */
+    color: white;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.95em;
+    box-shadow: 0 5px 15px rgba(219, 112, 147, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-budget-btn:hover {
+    background: var(--secondary-color);
+    transform: scale(1.03);
+}
+
+/* -------------------- 1. TỔNG QUAN NGÂN SÁCH (CHUYÊN NGHIỆP) -------------------- */
+.budget-overview-card {
+    background: var(--card-background);
+    padding: 30px;
+    border-radius: 25px;
+    /* Góc tròn lớn (Cute) */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    /* Shadow sạch sẽ hơn */
+    text-align: center;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s;
+}
+
+.budget-overview-card:hover {
+    transform: translateY(-5px);
+    /* Hiệu ứng nổi nhẹ */
+}
+
+.total-amount {
+    font-size: 2.5em;
+    /* Kích thước lớn */
+    font-weight: 900;
+    /* Cực kỳ đậm */
+    color: var(--primary-color);
+    display: block;
+    margin: 5px 0 15px 0;
+    letter-spacing: -1.5px;
+}
+
+.remaining-amount {
+    font-size: 3.5em;
+    /* Kích thước lớn */
+    font-weight: 900;
+    /* Cực kỳ đậm */
+    color: var(--primary-color);
+    display: block;
+    margin: 5px 0 15px 0;
+    letter-spacing: -1.5px;
+}
+
+.edit-budget-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(219, 112, 147, 0.3);
+}
+
+
+
+
+/* -------------------- 2. DANH SÁCH NGÂN SÁCH (LIST) -------------------- */
+.budget-list-section h2 {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+.budget-item {
+    display: flex;
+    align-items: center;
+    padding: 18px 0;
+    /* Tăng padding đứng */
+    margin-bottom: 15px;
+    border-radius: 15px;
+    /* Góc tròn lớn */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background: white;
+    transition: all 0.3s;
+    border-left: 6px solid transparent;
+    /* Viền dày hơn */
+}
+
+.budget-item:hover {
+    transform: translateX(10px);
+    /* Nổi bật khi hover */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.category-icon {
+    font-size: 1.6em;
+    /* Icon lớn hơn */
+    padding: 10px;
+    border-radius: 50%;
+    margin: 0 15px;
+    background: #f8e1ee;
+    color: var(--primary-color);
+}
+
+.progress-info {
+    width: 150px;
+    /* Tăng chiều rộng để chuyên nghiệp */
+    text-align: right;
+    margin-right: 20px;
+}
+
+.progress-percent {
+    font-weight: 900;
+    /* Cực kỳ đậm */
+    font-size: 1.1em;
+}
+
+.progress-bar-container {
+    height: 8px;
+    /* Thanh mỏng và thanh lịch */
+    background-color: var(--border-color);
+    border-radius: 4px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-top: 5px;
+}
+
+.progress-bar {
+    height: 100%;
+    transition: width 0.6s ease;
+}
+
+/* -------------------- MÀU TRẠNG THÁI (STATUS COLORS) -------------------- */
+
+/* CẢNH BÁO: Gần hết */
+.budget-item.warning {
+    border-left-color: var(--warning-color);
+}
+
+.budget-item.warning .progress-bar {
+    background-color: var(--warning-color);
+}
+
+.budget-item.warning .progress-percent {
+    color: var(--warning-color);
+}
+
+/* AN TOÀN: Mới chi tiêu */
+.budget-item.safe {
+    border-left-color: var(--safe-color);
+}
+
+.budget-item.safe .progress-bar {
+    background-color: var(--safe-color);
+}
+
+.budget-item.safe .progress-percent {
+    color: var(--safe-color);
+}
+
+/* NGUY HIỂM: Vượt hạn mức */
+.budget-item.danger {
+    border-left-color: var(--expense-color);
+    background-color: #fff0f0;
+    /* Nền đỏ nhạt (sạch) */
+}
+
+.budget-item.danger .progress-bar {
+    background-color: var(--danger-color);
+}
+
+.budget-item.danger .progress-percent {
+    color: var(--danger-color);
+}
+
+/* TÍCH CỰC: Mục tiêu/Tiết kiệm */
+.budget-item.positive {
+    border-left-color: var(--primary-color);
+}
+
+.budget-item.positive .progress-bar {
+    background-color: var(--primary-color);
+}
+
+.budget-item.positive .progress-percent {
+    color: var(--primary-color);
+}
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 576px) {
+    .budget-overview-card {
+        padding: 20px;
+    }
+
+    .remaining-amount {
+        font-size: 3em;
+    }
+
+    .progress-info {
+        width: 100px;
+        min-width: 100px;
+    }
+}

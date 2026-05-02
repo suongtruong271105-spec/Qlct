@@ -1,0 +1,282 @@
+
+
+/* -------------------- HEADER & NÚT HÀNH ĐỘNG -------------------- */
+/* Nút Thêm Mục tiêu Mới: Dùng kiểu dáng của nút Lưu (save-btn) */
+.header-main .add-goal-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+}
+
+/* -------------------- OVERVIEW SECTION -------------------- */
+.overview-section h2 {
+    /* Đồng bộ với h2 của Category Section */
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.overview-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s;
+}
+
+.overview-card p {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+}
+
+.total-amount, .goals-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color); /* Sử dụng màu hồng chính cho tiền */
+}
+
+/* -------------------- GOAL CARDS -------------------- */
+
+.goals-list-section h2 {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.goal-card {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    border-left: 6px solid var(--secondary-color); /* Dùng màu hồng nhạt làm điểm nhấn */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.goal-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.goal-icon {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-right: 15px;
+}
+
+.goal-title {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.progress-info {
+    font-size: 0.95rem;
+    color: var(--light-text-color);
+    margin-bottom: 8px;
+}
+
+.current-amount {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Thanh Tiến trình */
+.progress-bar-container {
+    height: 12px;
+    background-color: var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, #ffc0cb, var(--primary-color)); /* Dùng gradient hồng cho tiến trình */
+    transition: width 0.6s ease;
+}
+
+.progress-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.progress-percent {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.due-date {
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+    font-weight: 500;
+}
+
+/* Nút hành động trong thẻ (Dùng kiểu dáng nút Lưu) */
+.deposit-btn, .view-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.deposit-btn:hover, .view-btn:hover {
+    background: var(--secondary-color);
+    transform: scale(1.01);
+}
+
+/* -------------------- TRẠNG THÁI MỤC TIÊU -------------------- */
+
+/* Gần hoàn thành */
+.goal-card.near-complete {
+    border-left-color: #ffd700; /* Màu vàng Gold cho gần hoàn thành */
+}
+
+/* Đã hoàn thành */
+.goal-card.complete {
+    border-left-color: var(--primary-color); 
+    background-color: #f8e1ee; /* Nền hồng nhạt hơn */
+}
+
+.goal-card.complete .progress-bar {
+    background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+}
+
+.goal-card.complete .progress-percent {
+    color: var(--primary-color);
+    font-style: italic;
+}
+
+.completed-text {
+    font-weight: 700 !important;
+}
+
+.goal-card.complete .deposit-btn {
+    display: none;
+}
+
+.goal-card.complete .view-btn {
+    background-color: #a81549; /* Màu hồng đậm hơn cho chi tiết */
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media (max-width: 768px) {
+    .overview-grid {
+        grid-template-columns: 1fr; /* 1 cột trên mobile */
+    }
+}
+/* --- CSS CHO MODAL (POPUP) --- */
+.modal-backdrop {
+        position: fixed; 
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.5); /* Màu đen mờ 50% */
+        z-index: 9999; /* Luôn nổi lên trên cùng */
+        
+        /* QUAN TRỌNG: Mặc định phải ẩn đi */
+        display: none; 
+        
+        justify-content: center; 
+        align-items: center;
+        animation: fadeIn 0.3s;
+    }
+
+    /* 2. Hộp nội dung chính (Màu trắng) */
+    .modal-content {
+        background: #fff; 
+        padding: 30px; 
+        border-radius: 20px;
+        width: 90%; 
+        max-width: 450px; 
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        animation: slideUp 0.3s;
+    }
+
+    /* Hiệu ứng hiện ra */
+    @keyframes slideUp { from {transform: translateY(20px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+    /* Tiêu đề và nút đóng */
+    .modal-content h3 { 
+        color: #db7093; /* Màu hồng chủ đạo */
+        text-align: center; 
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+    }
+    .close-btn { 
+        position: absolute; 
+        top: 15px; right: 20px; 
+        font-size: 1.5rem; 
+        cursor: pointer; 
+        color: #aaa; 
+        transition: color 0.2s;
+    }
+    .close-btn:hover { color: #db7093; }
+
+    /* Form nhập liệu */
+    .form-group { margin-bottom: 15px; }
+    .form-group label { 
+        display: block; 
+        margin-bottom: 8px; 
+        font-weight: 600; 
+        color: #555; 
+    }
+    .form-group input {
+        width: 100%; 
+        padding: 12px; 
+        border: 1px solid #ddd; 
+        border-radius: 10px; 
+        font-size: 1rem; 
+        outline: none;
+        box-sizing: border-box; /* Đảm bảo padding không làm vỡ khung */
+    }
+    .form-group input:focus { 
+        border-color: #db7093; 
+        box-shadow: 0 0 5px rgba(219, 112, 147, 0.2);
+    }
+
+    /* Nút lưu */
+    .modal-actions { text-align: center; margin-top: 20px; }
+    .save-modal-btn {
+        background: linear-gradient(45deg, #db7093, #e68fa7); 
+        color: #fff; 
+        padding: 12px 30px;
+        border: none; 
+        border-radius: 25px; 
+        font-weight: bold; 
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(219, 112, 147, 0.4);
+        transition: transform 0.2s;
+    }
+    .save-modal-btn:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 6px 20px rgba(219, 112, 147, 0.6);
+    }
